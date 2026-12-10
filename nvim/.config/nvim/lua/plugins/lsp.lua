@@ -178,7 +178,7 @@ return {
         end,
       },
       pylsp = {
-        -- uv uses the system Python without requiring Pop!_OS's optional ensurepip package.
+        -- Use uv with system Python for an isolated Python language server.
         cmd = { 'uv', 'tool', 'run', '--no-managed-python', '--python', 'python3', '--from', 'python-lsp-server', 'pylsp' },
         settings = {
           pylsp = {
@@ -236,11 +236,11 @@ return {
       },
     }
 
-    -- Mason owns editor tools; Home Manager continues to own general CLI tools.
+    -- Mason owns editor-specific tools.
     require('mason').setup()
 
     local ensure_installed = vim.tbl_keys(servers)
-    -- pylsp is supplied through uv because system Python has no ensurepip module.
+    -- pylsp is supplied through uv rather than Mason.
     ensure_installed = vim.tbl_filter(function(name) return name ~= 'pylsp' end, ensure_installed)
     vim.list_extend(ensure_installed, { 'stylua', 'prettier', 'eslint_d', 'shfmt', 'checkmake' })
     require('mason-tool-installer').setup {
