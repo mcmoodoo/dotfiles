@@ -93,6 +93,7 @@ source ~/.completions/just-completions
 source ~/.completions/runpod-completions
 source ~/.completions/dpm-completions
 source ~/.completions/kubectl-completions
+source ~/.completions/linear-completions
 
 # ENV
 export HYPRSHOT_DIR="/home/mcmoodoo/Pictures"
